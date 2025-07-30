@@ -1,0 +1,3 @@
+p, admin, /dashboard, GET
+p, admin, /products, GET
+p, admin, /transactions, GET
