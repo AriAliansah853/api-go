@@ -17,5 +17,6 @@ func SetupRoutes(r *gin.Engine) {
 		protected.GET("/dashboard", func(c *gin.Context) {
 			c.JSON(200, gin.H{"message": "Welcome to dashboard"})
 		})
+		
 	}
 }
