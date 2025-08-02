@@ -12,6 +12,7 @@ type UserRepository interface {
 	FindByID(id string) (*models.User, error)
 	Update(user *models.User) error
 	Delete(id string) error
+	FindAllWithPagination(limit, offset int) ([]models.User, error)
 }
 
 type userRepository struct {
@@ -44,4 +45,12 @@ func (r *userRepository) Update(user *models.User) error {
 
 func (r *userRepository) Delete(id string) error {
 	return r.db.Delete(&models.User{}, "id = ?", id).Error
+}
+
+func (r *userRepository) FindAllWithPagination(limit, offset int) ([]models.User, error) {
+	var users []models.User
+	if err := r.db.Limit(limit).Offset(offset).Find(&users).Error; err != nil {
+		return nil, err
+	}
+	return users, nil
 }

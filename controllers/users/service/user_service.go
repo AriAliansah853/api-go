@@ -11,6 +11,7 @@ type UserService interface {
 	GetUserByID(id string) (*models.User, error)
 	UpdateUser(id string, user *models.User) (*models.User, error)
 	DeleteUser(id string) error
+	GetAllUsersWithPagination(limit, offset int) ([]models.User, error)
 }
 
 type userService struct {
@@ -57,4 +58,8 @@ func (s *userService) UpdateUser(id string, updated *models.User) (*models.User,
 
 func (s *userService) DeleteUser(id string) error {
 	return s.repo.Delete(id)
+}
+
+func (s *userService) GetAllUsersWithPagination(limit, offset int) ([]models.User, error) {
+	return s.repo.FindAllWithPagination(limit, offset)
 }

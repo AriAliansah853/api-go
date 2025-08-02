@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"sso-jwt-abac/controllers/users/service"
 	"sso-jwt-abac/models"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
@@ -28,16 +29,36 @@ func (ctrl *UserController) CreateUser(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusCreated, gin.H{"message": "User created", "data": input})
+	c.JSON(http.StatusCreated, gin.H{"message": "User created successfully", "data": input})
 }
 
 func (ctrl *UserController) GetUsers(c *gin.Context) {
-	users, err := ctrl.service.GetAllUsers()
+	page, err := strconv.Atoi(c.DefaultQuery("page", "1"))
+	if err != nil || page < 1 {
+		page = 1
+	}
+
+	limit, err := strconv.Atoi(c.DefaultQuery("limit", "10"))
+	if err != nil || limit < 1 {
+		limit = 10
+	}
+
+	if limit > 100 {
+		limit = 100
+	}
+
+	offset := (page - 1) * limit
+
+	users, err := ctrl.service.GetAllUsersWithPagination(limit, offset)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"data": users})
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Users retrieved successfully",
+		"data":    users,
+	})
 }
 
 func (ctrl *UserController) GetUser(c *gin.Context) {
@@ -64,7 +85,7 @@ func (ctrl *UserController) UpdateUser(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"message": "User updated", "data": user})
+	c.JSON(http.StatusOK, gin.H{"message": "User updated successfully", "data": user})
 }
 
 func (ctrl *UserController) DeleteUser(c *gin.Context) {
@@ -73,5 +94,5 @@ func (ctrl *UserController) DeleteUser(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"message": "User deleted"})
+	c.JSON(http.StatusOK, gin.H{"message": "User deleted successfully"})
 }
