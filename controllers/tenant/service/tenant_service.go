@@ -31,6 +31,7 @@ type TenantService interface {
 	GetTenantByIDWithOutlets(id string) (*models.Tenant, error)
 	UpdateTenant(id string, input *models.Tenant) (*models.Tenant, error)
 	DeleteTenant(id string) error
+	UpdateTenantStatus(id string, status string) (*models.Tenant, error)
 }
 
 type tenantService struct {
@@ -161,4 +162,23 @@ func (s *tenantService) DeleteTenant(id string) error {
 	}
 
 	return s.repo.Delete(id)
+}
+
+func (s *tenantService) UpdateTenantStatus(id string, status string) (*models.Tenant, error) {
+	tenant, err := s.repo.FindByID(id)
+	if err != nil {
+		return nil, err
+	}
+
+	tenant.Status = status
+
+	if err := s.repo.Update(tenant); err != nil {
+		return nil, err
+	}
+
+	if err := s.repo.UpdateOutletStatusByTenantID(id, status); err != nil {
+		return nil, err
+	}
+
+	return tenant, nil
 }

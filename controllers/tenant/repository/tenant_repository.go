@@ -18,6 +18,7 @@ type TenantRepository interface {
 	FindAllWithOutlets() ([]models.Tenant, error)
 	FindAllWithOutletsAndPagination(limit, offset int) ([]models.Tenant, error)
 	FindByIDWithOutlets(id string) (*models.Tenant, error)
+	UpdateOutletStatusByTenantID(tenantID string, status string) error
 }
 
 type tenantRepository struct {
@@ -86,4 +87,10 @@ func (r *tenantRepository) Update(tenant *models.Tenant) error {
 
 func (r *tenantRepository) Delete(id string) error {
 	return r.db.Delete(&models.Tenant{}, "id = ?", id).Error
+}
+
+func (r *tenantRepository) UpdateOutletStatusByTenantID(tenantID string, status string) error {
+	return r.db.Model(&models.TenantOutlet{}).
+		Where("tenant_id = ?", tenantID).
+		Update("status", status).Error
 }

@@ -53,6 +53,8 @@ func setupTenantRoutes(r *gin.Engine, authSvc authService.AuthService) {
 			tenants.GET("/:id", tenantCtrl.GetTenant)
 			tenants.PUT("/:id", tenantCtrl.UpdateTenant)
 			tenants.DELETE("/:id", tenantCtrl.DeleteTenant)
+
+			tenants.PUT("/:id/status", tenantCtrl.UpdateTenantStatus)
 		}
 	}
 }

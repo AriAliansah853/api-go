@@ -118,3 +118,27 @@ func (ctrl *TenantController) DeleteTenant(c *gin.Context) {
 		"message": "Tenant deleted successfully",
 	})
 }
+
+func (ctrl *TenantController) UpdateTenantStatus(c *gin.Context) {
+	id := c.Param("id")
+
+	var payload struct {
+		Status string `json:"status" binding:"required"`
+	}
+
+	if err := c.ShouldBindJSON(&payload); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	tenant, err := ctrl.service.UpdateTenantStatus(id, payload.Status)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Tenant and outlets status updated successfully",
+		"data":    tenant,
+	})
+}
