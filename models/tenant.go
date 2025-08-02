@@ -14,8 +14,9 @@ type Tenant struct {
 	Email            string    `json:"email"`
 	Phone            string    `json:"phone"`
 	Address          string    `json:"address"`
-	Status           string    `json:"status"` // enum: "active", etc.
+	Status           string    `json:"status"`
 	SubscriptionPlan string    `json:"subscription_plan"`
 	CreatedAt        time.Time `json:"created_at"`
 	UpdatedAt        time.Time `json:"updated_at"`
+	Outlets          []Outlet  `gorm:"foreignKey:TenantID" json:"outlets,omitempty"`
 }
