@@ -58,24 +58,20 @@ func NewAuthService(userRepo repository.UserRepository, jwtKey []byte) AuthServi
 }
 
 func (s *authService) Login(username, password string) (*LoginResponse, error) {
-	// Validate input
 	if username == "" || password == "" {
 		return nil, errors.New("username and password are required")
 	}
 
-	// Find user by username
 	user, err := s.userRepo.FindByUsername(username)
 	if err != nil {
 		return nil, errors.New("invalid credentials")
 	}
 
-	// Verify password
 	err = bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password))
 	if err != nil {
 		return nil, errors.New("invalid credentials")
 	}
 
-	// Generate JWT token
 	token, err := s.generateToken(user)
 	if err != nil {
 		return nil, errors.New("failed to generate token")
@@ -97,30 +93,25 @@ func (s *authService) Login(username, password string) (*LoginResponse, error) {
 }
 
 func (s *authService) Register(input *RegisterInput) (*models.User, error) {
-	// Check if username already exists
 	existingUser, _ := s.userRepo.FindByUsername(input.Username)
 	if existingUser != nil {
 		return nil, errors.New("username already exists")
 	}
 
-	// Check if email already exists
 	existingUser, _ = s.userRepo.FindByEmail(input.Email)
 	if existingUser != nil {
 		return nil, errors.New("email already exists")
 	}
 
-	// Hash password
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(input.Password), bcrypt.DefaultCost)
 	if err != nil {
 		return nil, errors.New("failed to hash password")
 	}
 
-	// Set default role if not provided
 	if input.Role == "" {
 		input.Role = "user"
 	}
 
-	// Create user
 	user := &models.User{
 		ID:           uuid.New(),
 		Username:     input.Username,
@@ -135,7 +126,6 @@ func (s *authService) Register(input *RegisterInput) (*models.User, error) {
 		return nil, errors.New("failed to create user")
 	}
 
-	// Clear password hash before returning
 	user.PasswordHash = ""
 	return user, nil
 }

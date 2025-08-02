@@ -5,10 +5,15 @@ import (
 	authController "sso-jwt-abac/controllers/auth/controllers"
 	authRepository "sso-jwt-abac/controllers/auth/repository"
 	authService "sso-jwt-abac/controllers/auth/service"
+	"sso-jwt-abac/middleware"
 
 	tenantController "sso-jwt-abac/controllers/tenant/controllers"
 	tenantRepository "sso-jwt-abac/controllers/tenant/repository"
 	tenantService "sso-jwt-abac/controllers/tenant/service"
+
+	outletControllers "sso-jwt-abac/controllers/outlet/controllers"
+	outletRepository "sso-jwt-abac/controllers/outlet/repository"
+	outletService "sso-jwt-abac/controllers/outlet/service"
 
 	"sso-jwt-abac/routes"
 
@@ -39,7 +44,7 @@ func setupTenantRoutes(r *gin.Engine, authSvc authService.AuthService) {
 	tenantCtrl := tenantController.NewTenantController(tenantSvc)
 
 	api := r.Group("/api/v1")
-	api.Use()
+	api.Use(middleware.AuthMiddleware())
 	{
 		tenants := api.Group("/tenants")
 		{
@@ -48,6 +53,25 @@ func setupTenantRoutes(r *gin.Engine, authSvc authService.AuthService) {
 			tenants.GET("/:id", tenantCtrl.GetTenant)
 			tenants.PUT("/:id", tenantCtrl.UpdateTenant)
 			tenants.DELETE("/:id", tenantCtrl.DeleteTenant)
+		}
+	}
+}
+
+func setupOutletRoutes(r *gin.Engine, authSvc authService.AuthService) {
+	outletRepo := outletRepository.NewOutletRepository(config.DB)
+	outletSvc := outletService.NewOutletService(outletRepo)
+	outletCtrl := outletControllers.NewOutletController(outletSvc)
+
+	api := r.Group("/api/v1")
+	api.Use(middleware.AuthMiddleware())
+	{
+		outlets := api.Group("/outlets")
+		{
+			outlets.POST("/", outletCtrl.CreateOutlet)
+			outlets.GET("/", outletCtrl.GetOutlets)
+			outlets.GET("/:id", outletCtrl.GetOutlet)
+			outlets.PUT("/:id", outletCtrl.UpdateOutlet)
+			outlets.DELETE("/:id", outletCtrl.DeleteOutlet)
 		}
 	}
 }
@@ -62,6 +86,7 @@ func main() {
 
 	authSvc := setupAuthRoutes(r)
 	setupTenantRoutes(r, authSvc)
+	setupOutletRoutes(r, authSvc)
 
 	r.Run(":8080")
 }
