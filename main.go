@@ -15,6 +15,10 @@ import (
 	outletRepository "sso-jwt-abac/controllers/outlet/repository"
 	outletService "sso-jwt-abac/controllers/outlet/service"
 
+	userControllers "sso-jwt-abac/controllers/users/controllers"
+	userRepository "sso-jwt-abac/controllers/users/repository"
+	userService "sso-jwt-abac/controllers/users/service"
+
 	"sso-jwt-abac/routes"
 
 	"github.com/gin-gonic/gin"
@@ -75,6 +79,21 @@ func setupOutletRoutes(r *gin.Engine, authSvc authService.AuthService) {
 			outlets.PUT("/:id", outletCtrl.UpdateOutlet)
 			outlets.DELETE("/:id", outletCtrl.DeleteOutlet)
 		}
+	}
+}
+
+func setupUserRoutes(r *gin.Engine) {
+	userRepo := userRepository.NewUserRepository(config.DB)
+	userService := userService.NewUserService(userRepo)
+	userController := userControllers.NewUserController(userService)
+
+	api := r.Group("/api/v1/users")
+	{
+		api.POST("/", userController.CreateUser)
+		api.GET("/", userController.GetUsers)
+		api.GET("/:id", userController.GetUser)
+		api.PUT("/:id", userController.UpdateUser)
+		api.DELETE("/:id", userController.DeleteUser)
 	}
 }
 
