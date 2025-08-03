@@ -1,0 +1,400 @@
+{
+	"info": {
+		"_postman_id": "17949857-61effa52-3538-4923-ae72-092cb18d3b9e",
+		"name": "Point Of Sales",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"id": "17949857-57c94b4e-2fa0-413a-98e3-4fc62d19065d",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"superadmin\",\r\n    \"password\" : \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/auth/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"id": "17949857-46bdb2a1-a545-4cd2-a7b7-6807be883ded"
+		},
+		{
+			"name": "Tenant",
+			"item": [
+				{
+					"name": "List Tenant",
+					"id": "17949857-7ac97967-b110-44bf-912a-57cfb730d8d0",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/tenants?page=1&limit=10&with_outlets=true",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"tenants"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "with_outlets",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tenant By Id",
+					"id": "17949857-b056600e-0825-44cd-999f-42cf7d33cb31",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/tenants/:id",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"tenants",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "b0ac509e-7e66-4171-931c-c5ba3bbe7bb0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Tenant",
+					"id": "17949857-b4f3c9a0-1302-4ecd-9a5a-351fd399e959",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/tenants/:id",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"tenants",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "b0ac509e-7e66-4171-931c-c5ba3bbe7bb0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Tenant",
+					"id": "17949857-fc5364d5-c16e-4596-942d-83845b81bc8b",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"\",\r\n    \"business_type\" : \"\",\r\n    \"email\" : \"\",\r\n    \"phone\" : \"\",\r\n    \"address\" : \"\",\r\n    \"subscription_plan\" : \"\",\r\n    \"status\" :\"\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/tenants",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"tenants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Tenant",
+					"id": "17949857-b8b1d52c-246c-4836-9776-487705ec12ed",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"\",\r\n    \"business_type\" : \"\",\r\n    \"email\" : \"\",\r\n    \"phone\" : \"\",\r\n    \"address\" : \"\",\r\n    \"subscription_plan\" : \"\",\r\n    \"status\" :\"\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/tenants/:id",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"tenants",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"id": "17949857-a6710c09-367a-4984-9882-1febb55d19a5"
+		},
+		{
+			"name": "Outlet",
+			"item": [
+				{
+					"name": "List Outlet",
+					"id": "17949857-11def082-2e9c-48c2-82c1-35de2628966d",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/outlets",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"outlets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Outlets By Id",
+					"id": "17949857-f3f8f9be-4c14-4d01-b6ec-e159f1bba7fe",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/outlets/:id",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"outlets",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Outlets",
+					"id": "17949857-40862b9c-65f6-48ff-af36-98f943642c5f",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/outlets/:id",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"outlets",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Outlets",
+					"id": "17949857-6961d927-d977-4942-ba17-747bd441e205",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"tenant_id\": \"b0ac509e-7e66-4171-931c-c5ba3bbe7bb0\",\r\n  \"outlet_name\": \"Outlet Central Jakarta\",\r\n  \"outlet_code\": \"OUT001\",\r\n  \"address\": \"Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10270\",\r\n  \"phone\": \"+62-21-12345678\",\r\n  \"email\": \"central@example.com\",\r\n  \"manager_name\": \"John Doe\",\r\n  \"status\": \"active\",\r\n  \"opening_hours\": {\r\n    \"monday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"tuesday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"wednesday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"thursday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"friday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"23:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"saturday\": {\r\n      \"open\": \"09:00\",\r\n      \"close\": \"23:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"sunday\": {\r\n      \"open\": \"10:00\",\r\n      \"close\": \"21:00\",\r\n      \"is_closed\": false\r\n    }\r\n  },\r\n  \"latitude\": -6.2087634,\r\n  \"longitude\": 106.845599\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/outlets",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"outlets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Outlet",
+					"id": "17949857-18a2029e-ef49-4ee0-9d2f-a662fcfe10bc",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"tenant_id\": \"b0ac509e-7e66-4171-931c-c5ba3bbe7bb0\",\r\n  \"outlet_name\": \"Outlet Central Jakarta\",\r\n  \"outlet_code\": \"OUT001\",\r\n  \"address\": \"Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10270\",\r\n  \"phone\": \"+62-21-12345678\",\r\n  \"email\": \"central@example.com\",\r\n  \"manager_name\": \"John Doe\",\r\n  \"status\": \"active\",\r\n  \"opening_hours\": {\r\n    \"monday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"tuesday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"wednesday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"thursday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"22:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"friday\": {\r\n      \"open\": \"08:00\",\r\n      \"close\": \"23:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"saturday\": {\r\n      \"open\": \"09:00\",\r\n      \"close\": \"23:00\",\r\n      \"is_closed\": false\r\n    },\r\n    \"sunday\": {\r\n      \"open\": \"10:00\",\r\n      \"close\": \"21:00\",\r\n      \"is_closed\": false\r\n    }\r\n  },\r\n  \"latitude\": -6.2087634,\r\n  \"longitude\": 106.845599\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/outlets/:id",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"outlets",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"id": "17949857-b2031834-bc10-4b75-b755-61acef73d13b"
+		}
+	]
+}
