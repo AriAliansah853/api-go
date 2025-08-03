@@ -19,6 +19,7 @@ type TenantRepository interface {
 	FindAllWithOutletsAndPagination(limit, offset int) ([]models.Tenant, error)
 	FindByIDWithOutlets(id string) (*models.Tenant, error)
 	UpdateOutletStatusByTenantID(tenantID string, status string) error
+	UpdateTenantStatus(id string, status string) error
 }
 
 type tenantRepository struct {
@@ -94,3 +95,9 @@ func (r *tenantRepository) UpdateOutletStatusByTenantID(tenantID string, status 
 		Where("tenant_id = ?", tenantID).
 		Update("status", status).Error
 }
+
+func (r *tenantRepository) UpdateTenantStatus(id string, status string) error {
+	return r.db.Model(&models.Tenant{}).Where("id = ?", id).Update("status", status).Error
+}
+
+

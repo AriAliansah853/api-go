@@ -1,8 +1,11 @@
 package service
 
 import (
-	"sso-jwt-abac/controllers/users/repository"
+	tenantRepo "sso-jwt-abac/controllers/tenant/repository"
+	userRepo "sso-jwt-abac/controllers/users/repository"
 	"sso-jwt-abac/models"
+
+	"github.com/google/uuid"
 )
 
 type UserService interface {
@@ -12,14 +15,19 @@ type UserService interface {
 	UpdateUser(id string, user *models.User) (*models.User, error)
 	DeleteUser(id string) error
 	GetAllUsersWithPagination(limit, offset int) ([]models.User, error)
+	UpdateUserStatus(id string, status string) (*models.User, error)
 }
 
 type userService struct {
-	repo repository.UserRepository
+	repo       userRepo.UserRepository
+	tenantRepo tenantRepo.TenantRepository
 }
 
-func NewUserService(repo repository.UserRepository) UserService {
-	return &userService{repo: repo}
+func NewUserService(repo userRepo.UserRepository, tenantRepo tenantRepo.TenantRepository) UserService {
+	return &userService{
+		repo:       repo,
+		tenantRepo: tenantRepo,
+	}
 }
 
 func (s *userService) CreateUser(user *models.User) error {
@@ -62,4 +70,25 @@ func (s *userService) DeleteUser(id string) error {
 
 func (s *userService) GetAllUsersWithPagination(limit, offset int) ([]models.User, error) {
 	return s.repo.FindAllWithPagination(limit, offset)
+}
+
+func (s *userService) UpdateUserStatus(id string, status string) (*models.User, error) {
+	user, err := s.repo.FindByID(id)
+	if err != nil {
+		return nil, err
+	}
+
+	user.Status = status
+
+	if err := s.repo.Update(user); err != nil {
+		return nil, err
+	}
+
+	if user.TenantID != uuid.Nil {
+		if err := s.tenantRepo.UpdateTenantStatus(user.TenantID.String(), status); err != nil {
+			return nil, err
+		}
+	}
+
+	return user, nil
 }

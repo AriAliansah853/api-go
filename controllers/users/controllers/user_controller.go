@@ -96,3 +96,27 @@ func (ctrl *UserController) DeleteUser(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{"message": "User deleted successfully"})
 }
+
+func (ctrl *UserController) UpdateUserStatus(c *gin.Context) {
+	id := c.Param("id")
+
+	var input struct {
+		Status string `json:"status" binding:"required,oneof=active inactive"`
+	}
+
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	user, err := ctrl.service.UpdateUserStatus(id, input.Status)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "User status updated",
+		"data":    user,
+	})
+}

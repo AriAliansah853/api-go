@@ -84,16 +84,23 @@ func setupOutletRoutes(r *gin.Engine, authSvc authService.AuthService) {
 
 func setupUserRoutes(r *gin.Engine) {
 	userRepo := userRepository.NewUserRepository(config.DB)
-	userService := userService.NewUserService(userRepo)
+	tenantRepo := tenantRepository.NewTenantRepository(config.DB)
+	userService := userService.NewUserService(userRepo, tenantRepo)
 	userController := userControllers.NewUserController(userService)
 
-	api := r.Group("/api/v1/users")
+	api := r.Group("/api/v1")
+	api.Use(middleware.AuthMiddleware())
 	{
-		api.POST("/", userController.CreateUser)
-		api.GET("/", userController.GetUsers)
-		api.GET("/:id", userController.GetUser)
-		api.PUT("/:id", userController.UpdateUser)
-		api.DELETE("/:id", userController.DeleteUser)
+		users := api.Group("/users")
+		{
+			users.POST("/", userController.CreateUser)
+			users.GET("/", userController.GetUsers)
+			users.GET("/:id", userController.GetUser)
+			users.PUT("/:id", userController.UpdateUser)
+			users.DELETE("/:id", userController.DeleteUser)
+			users.PUT("/:id/status", userController.UpdateUserStatus)
+		}
+
 	}
 }
 
@@ -108,6 +115,8 @@ func main() {
 	authSvc := setupAuthRoutes(r)
 	setupTenantRoutes(r, authSvc)
 	setupOutletRoutes(r, authSvc)
+
+	setupUserRoutes(r)
 
 	r.Run(":8080")
 }
