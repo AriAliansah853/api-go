@@ -99,6 +99,10 @@ func setupUserRoutes(r *gin.Engine) {
 			users.PUT("/:id", userController.UpdateUser)
 			users.DELETE("/:id", userController.DeleteUser)
 			users.PUT("/:id/status", userController.UpdateUserStatus)
+
+			users.PUT("/:id/profile", userController.UpdateProfile)
+			users.POST("/:id/change-password", userController.ChangePassword)
+			users.POST("/logout", userController.Logout)
 		}
 
 	}

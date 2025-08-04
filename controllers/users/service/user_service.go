@@ -1,11 +1,13 @@
 package service
 
 import (
+	"errors"
 	tenantRepo "sso-jwt-abac/controllers/tenant/repository"
 	userRepo "sso-jwt-abac/controllers/users/repository"
 	"sso-jwt-abac/models"
 
 	"github.com/google/uuid"
+	"golang.org/x/crypto/bcrypt"
 )
 
 type UserService interface {
@@ -16,6 +18,8 @@ type UserService interface {
 	DeleteUser(id string) error
 	GetAllUsersWithPagination(limit, offset int) ([]models.User, error)
 	UpdateUserStatus(id string, status string) (*models.User, error)
+	UpdateProfile(id, fullName, email string) (*models.User, error)
+	ChangePassword(id, oldPassword, newPassword string) error
 }
 
 type userService struct {
@@ -88,6 +92,43 @@ func (s *userService) UpdateUserStatus(id string, status string) (*models.User, 
 		if err := s.tenantRepo.UpdateTenantStatus(user.TenantID.String(), status); err != nil {
 			return nil, err
 		}
+	}
+
+	return user, nil
+}
+
+func (s *userService) ChangePassword(id, oldPassword, newPassword string) error {
+	user, err := s.repo.FindByID(id)
+	if err != nil {
+		return err
+	}
+
+	// Verify old password
+	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(oldPassword)); err != nil {
+		return errors.New("old password is incorrect")
+	}
+
+	// Hash new password
+	hashed, err := bcrypt.GenerateFromPassword([]byte(newPassword), bcrypt.DefaultCost)
+	if err != nil {
+		return err
+	}
+
+	user.PasswordHash = string(hashed)
+	return s.repo.Update(user)
+}
+
+func (s *userService) UpdateProfile(id, fullName, email string) (*models.User, error) {
+	user, err := s.repo.FindByID(id)
+	if err != nil {
+		return nil, err
+	}
+
+	user.FullName = fullName
+	user.Email = email
+
+	if err := s.repo.Update(user); err != nil {
+		return nil, err
 	}
 
 	return user, nil
