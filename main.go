@@ -19,6 +19,10 @@ import (
 	userRepository "sso-jwt-abac/controllers/users/repository"
 	userService "sso-jwt-abac/controllers/users/service"
 
+	moduleController "sso-jwt-abac/controllers/module/controllers"
+	moduleRepository "sso-jwt-abac/controllers/module/repository"
+	moduleService "sso-jwt-abac/controllers/module/service"
+
 	"sso-jwt-abac/routes"
 
 	"github.com/gin-gonic/gin"
@@ -108,6 +112,18 @@ func setupUserRoutes(r *gin.Engine) {
 	}
 }
 
+func setupModuleRoutes(r *gin.Engine) {
+	moduleRepo := moduleRepository.NewModuleRepository()
+	moduleSvc := moduleService.NewModuleService(moduleRepo)
+	moduleCtrl := moduleController.NewModuleController(moduleSvc)
+
+	api := r.Group("/api/v1")
+	api.Use(middleware.AuthMiddleware())
+	{
+		api.GET("/features/:tenant_id", moduleCtrl.GetFeatures)
+	}
+}
+
 func main() {
 	config.ConnectDB()
 	config.LoadCasbin()
@@ -121,6 +137,7 @@ func main() {
 	setupOutletRoutes(r, authSvc)
 
 	setupUserRoutes(r)
+	setupModuleRoutes(r)
 
 	r.Run(":8080")
 }
